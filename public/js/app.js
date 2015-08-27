@@ -8,6 +8,22 @@ app.controller('TareasController', function($scope, $http){
 
 	$scope.tareas = [];
 	$scope.nueva = '';
+	$scope.filtro = 'todas';
+
+	// Filtra las tareas según el estado elegido
+	$scope.visibles = function(tarea){
+
+		if($scope.filtro === 'pendientes'){
+			return tarea.hecha == 0;
+		}
+
+		if($scope.filtro === 'hechas'){
+			return tarea.hecha == 1;
+		}
+
+		return true;
+
+	};
 
 	// Carga las tareas del servidor
 	function cargar(){

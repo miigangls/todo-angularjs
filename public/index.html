@@ -26,8 +26,20 @@
 					</div>
 				</form>
 
+				<div class="btn-group btn-group-justified filtros">
+					<div class="btn-group">
+						<button class="btn btn-default" ng-class="{ active: filtro === 'todas' }" ng-click="filtro = 'todas'">Todas</button>
+					</div>
+					<div class="btn-group">
+						<button class="btn btn-default" ng-class="{ active: filtro === 'pendientes' }" ng-click="filtro = 'pendientes'">Pendientes</button>
+					</div>
+					<div class="btn-group">
+						<button class="btn btn-default" ng-class="{ active: filtro === 'hechas' }" ng-click="filtro = 'hechas'">Hechas</button>
+					</div>
+				</div>
+
 				<ul class="list-group">
-					<li class="list-group-item" ng-repeat="tarea in tareas" ng-class="{ hecha: tarea.hecha == 1 }">
+					<li class="list-group-item" ng-repeat="tarea in tareas | filter:visibles" ng-class="{ hecha: tarea.hecha == 1 }">
 						<label>
 							<input type="checkbox" ng-checked="tarea.hecha == 1" ng-click="cambiar(tarea)">
 							{{ tarea.texto }}
