@@ -40,10 +40,12 @@
 
 				<ul class="list-group">
 					<li class="list-group-item" ng-repeat="tarea in tareas | filter:visibles" ng-class="{ hecha: tarea.hecha == 1 }">
-						<label>
+						<label ng-if="editando !== tarea.id" ng-dblclick="editando = tarea.id" title="Doble clic para editar">
 							<input type="checkbox" ng-checked="tarea.hecha == 1" ng-click="cambiar(tarea)">
 							{{ tarea.texto }}
 						</label>
+						<input type="text" class="form-control input-sm" ng-if="editando === tarea.id"
+							   ng-model="tarea.texto" ng-blur="guardar(tarea)">
 						<button class="btn btn-danger btn-xs pull-right" ng-click="eliminar(tarea)">
 							<span class="glyphicon glyphicon-trash"></span>
 						</button>

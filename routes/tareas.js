@@ -45,10 +45,24 @@ router.post('/', function(req, res){
 
 });
 
-// Marcar como hecha o pendiente
+// Marcar como hecha o pendiente, o editar el texto
 router.put('/:id', function(req, res){
 
-	db.query('UPDATE tareas SET hecha = ? WHERE id = ?', [req.body.hecha ? 1 : 0, req.params.id], function(err, result){
+	var campos = {};
+
+	if(req.body.hecha !== undefined){
+		campos.hecha = req.body.hecha ? 1 : 0;
+	}
+
+	if(req.body.texto){
+		campos.texto = req.body.texto;
+	}
+
+	if(Object.keys(campos).length === 0){
+		return res.status(400).json({ error: 'No hay nada que actualizar' });
+	}
+
+	db.query('UPDATE tareas SET ? WHERE id = ?', [campos, req.params.id], function(err, result){
 
 		if(err){
 			return res.status(500).json({ error: err.message });

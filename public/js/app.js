@@ -61,6 +61,20 @@ app.controller('TareasController', function($scope, $http){
 
 	};
 
+	// Guarda el texto editado con doble clic
+	$scope.editando = null;
+
+	$scope.guardar = function(tarea){
+
+		$http.put('/api/tareas/' + tarea.id, { texto: tarea.texto }).success(function(){
+
+			$scope.editando = null;
+			cargar();
+
+		});
+
+	};
+
 	// Elimina la tarea
 	$scope.eliminar = function(tarea){
 
