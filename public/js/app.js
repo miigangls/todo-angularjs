@@ -4,6 +4,21 @@ App de tareas con AngularJS
 
 var app = angular.module('tareasApp', []);
 
+// Enfoca el input cuando aparece en pantalla
+app.directive('focusMe', function($timeout){
+
+	return {
+		link: function(scope, elemento){
+
+			$timeout(function(){
+				elemento[0].focus();
+			});
+
+		}
+	};
+
+});
+
 app.controller('TareasController', function($scope, $http){
 
 	$scope.tareas = [];

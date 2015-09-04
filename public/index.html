@@ -45,7 +45,7 @@
 							{{ tarea.texto }}
 						</label>
 						<input type="text" class="form-control input-sm" ng-if="editando === tarea.id"
-							   ng-model="tarea.texto" ng-blur="guardar(tarea)">
+							   ng-model="tarea.texto" ng-blur="guardar(tarea)" focus-me>
 						<button class="btn btn-danger btn-xs pull-right" ng-click="eliminar(tarea)">
 							<span class="glyphicon glyphicon-trash"></span>
 						</button>
